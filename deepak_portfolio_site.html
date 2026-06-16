@@ -1,0 +1,447 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1B2A4A;--blue:#2E5C9E;--teal:#1A7FA4;--teallight:#e8f5fa;
+  --bg:#f8f9fc;--card:#ffffff;--text:#1a1a2e;--muted:#5a6480;
+  --border:#e2e6ef;--tag:#eef2ff;--tagtxt:#2E5C9E;
+  --accent:#1A7FA4;--pill:#e8f5fa;--pilltext:#0d5f7e;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6}
+.site{max-width:860px;margin:0 auto;padding:0 0 60px}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.nav-logo{font-size:18px;font-weight:700;color:var(--navy);letter-spacing:-0.3px}
+.nav-logo span{color:var(--teal)}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--navy)}
+.nav-cta{background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:8px 18px;border-radius:8px;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:var(--blue)}
+
+/* HERO */
+.hero{padding:64px 32px 48px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;border-bottom:1px solid var(--border);background:var(--card)}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--pill);color:var(--pilltext);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;margin-bottom:18px;letter-spacing:.3px}
+.hero-badge::before{content:'';display:inline-block;width:7px;height:7px;background:var(--teal);border-radius:50%}
+h1{font-size:38px;font-weight:800;color:var(--navy);line-height:1.15;margin-bottom:10px;letter-spacing:-0.5px}
+h1 span{color:var(--teal)}
+.hero-sub{font-size:16px;color:var(--muted);margin-bottom:24px;max-width:480px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.pill{background:var(--tag);color:var(--tagtxt);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px}
+.hero-btns{display:flex;gap:12px}
+.btn-primary{background:var(--navy);color:#fff;font-size:14px;font-weight:600;padding:11px 24px;border-radius:9px;text-decoration:none;transition:background .2s}
+.btn-primary:hover{background:var(--blue)}
+.btn-outline{background:transparent;color:var(--navy);font-size:14px;font-weight:600;padding:10px 22px;border-radius:9px;text-decoration:none;border:1.5px solid var(--border);transition:all .2s}
+.btn-outline:hover{border-color:var(--navy);background:var(--teallight)}
+.avatar{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,#1B2A4A 60%,#1A7FA4);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:#fff;flex-shrink:0;letter-spacing:-1px}
+.hero-stats{display:flex;gap:24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
+.stat{text-align:center}
+.stat-num{font-size:22px;font-weight:800;color:var(--navy)}
+.stat-lbl{font-size:11px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.6px}
+
+/* SECTIONS */
+section{padding:40px 32px;border-bottom:1px solid var(--border)}
+.sec-header{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.sec-tag{background:var(--pill);color:var(--pilltext);font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;text-transform:uppercase;letter-spacing:.5px}
+h2{font-size:22px;font-weight:800;color:var(--navy)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.about-card h3{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.about-card p{font-size:13.5px;color:var(--muted);line-height:1.65}
+.icon-circle{width:28px;height:28px;border-radius:8px;background:var(--teallight);display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+.skill-card h3{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+.stag{background:var(--tag);color:var(--tagtxt);font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:6px}
+
+/* EXPERIENCE */
+.exp-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:14px;position:relative}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.exp-role{font-size:16px;font-weight:700;color:var(--navy)}
+.exp-date{font-size:12px;color:var(--muted);font-weight:500;background:var(--tag);padding:3px 10px;border-radius:10px;white-space:nowrap;margin-left:10px}
+.exp-company{font-size:13px;color:var(--teal);font-weight:600;margin-bottom:10px}
+.exp-location{font-size:12px;color:var(--muted)}
+.exp-bullets{list-style:none;padding:0;margin-top:10px}
+.exp-bullets li{font-size:13.5px;color:var(--muted);padding:4px 0 4px 16px;position:relative;line-height:1.6}
+.exp-bullets li::before{content:'▸';color:var(--teal);position:absolute;left:0;font-size:11px;top:6px}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.proj-card.featured{border-color:var(--teal);border-width:1.5px}
+.proj-badge{font-size:11px;font-weight:700;color:var(--pilltext);background:var(--pill);padding:3px 9px;border-radius:8px;display:inline-block;margin-bottom:10px}
+.proj-card h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.proj-card p{font-size:13px;color:var(--muted);line-height:1.6;flex:1}
+.proj-footer{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.proj-tag{font-size:11px;font-weight:600;background:var(--tag);color:var(--tagtxt);padding:3px 8px;border-radius:6px}
+.proj-pub{font-size:11px;color:var(--teal);font-weight:600;margin-left:auto}
+
+/* EDUCATION */
+.edu-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:12px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.edu-icon{width:44px;height:44px;border-radius:10px;background:var(--teallight);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.edu-degree{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.edu-school{font-size:13px;color:var(--teal);font-weight:600}
+.edu-meta{font-size:12px;color:var(--muted);margin-top:6px;display:flex;gap:14px}
+.edu-gpa{font-size:13px;font-weight:700;color:var(--navy)}
+
+/* PUBLICATION */
+.pub-card{background:var(--teallight);border:1px solid #b8dff0;border-radius:12px;padding:22px}
+.pub-title{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.pub-journal{font-size:13px;color:var(--teal);font-weight:600;margin-bottom:8px}
+.pub-doi{font-size:12px;color:var(--muted);font-family:monospace}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+.contact-icon{font-size:24px;margin-bottom:8px}
+.contact-card h3{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.contact-card p{font-size:12px;color:var(--muted)}
+
+/* FOOTER */
+footer{padding:24px 32px;text-align:center;font-size:12px;color:var(--muted);background:var(--card);border-top:1px solid var(--border)}
+
+/* ATS bar */
+.ats-bar-wrap{margin-top:10px}
+.ats-bar-bg{background:var(--border);border-radius:6px;height:8px;overflow:hidden}
+.ats-bar-fill{height:8px;border-radius:6px;background:var(--teal);width:88%}
+.ats-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px}
+</style>
+
+<div class="site">
+
+<nav>
+  <div class="nav-logo">Deepak<span>V</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="nav-cta" href="mailto:veludeepak09@gmail.com">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div>
+    <div class="hero-badge">Open to Work · Data Science & Cloud</div>
+    <h1>Hi, I'm <span>Deepak V</span> 👋</h1>
+    <p class="hero-sub">Data Science & Cloud Engineering professional. M.S. Computer Science (GPA 3.77) · Published Researcher · Azure · Python · ML Pipelines.</p>
+    <div class="hero-pills">
+      <span class="pill">Machine Learning</span>
+      <span class="pill">Microsoft Azure</span>
+      <span class="pill">Python</span>
+      <span class="pill">Data Engineering</span>
+      <span class="pill">IoT Systems</span>
+      <span class="pill">Published Author</span>
+    </div>
+    <div class="hero-btns">
+      <a class="btn-primary" href="mailto:veludeepak09@gmail.com">Get in Touch</a>
+      <a class="btn-outline" href="https://www.linkedin.com/in/deepak-v-8488a4200">LinkedIn Profile</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">3.77</div><div class="stat-lbl">MS GPA</div></div>
+      <div class="stat"><div class="stat-num">5+</div><div class="stat-lbl">Roles & Projects</div></div>
+      <div class="stat"><div class="stat-num">1</div><div class="stat-lbl">Journal Publication</div></div>
+      <div class="stat"><div class="stat-num">32</div><div class="stat-lbl">Azure VMs Deployed</div></div>
+    </div>
+  </div>
+  <div class="avatar">DV</div>
+</div>
+
+<!-- ABOUT CARDS -->
+<section>
+  <div class="sec-header"><span class="sec-tag">About</span><h2>Who I Am</h2></div>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3><span class="icon-circle">🎓</span> Education</h3>
+      <p>M.S. Computer Science – Data Science concentration from Nova Southeastern University, Florida (GPA 3.77). B.E. Computer Science from Vemana Institute of Technology, Bengaluru (CGPA 8.14).</p>
+    </div>
+    <div class="about-card">
+      <h3><span class="icon-circle">☁️</span> Cloud Infrastructure</h3>
+      <p>Architected and deployed a 32-VM Microsoft Azure lab environment for 200+ concurrent engineering students — covering Windows Server and Ubuntu, VNet segmentation, and centralized diagnostics.</p>
+    </div>
+    <div class="about-card">
+      <h3><span class="icon-circle">🤖</span> Machine Learning</h3>
+      <p>Built end-to-end ML pipelines — data ingestion, preprocessing, model training & benchmarking (Linear, Logistic, KNN), and multi-chart visualization for non-technical stakeholders.</p>
+    </div>
+    <div class="about-card">
+      <h3><span class="icon-circle">📄</span> Published Researcher</h3>
+      <p>Published in the International Research Journal of Computer Science (IRJCS, 2022). Research focus: IoT + AI/ML for real-world safety systems. DOI: 10.26562/irjcs.2022.v0908.34</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header"><span class="sec-tag">Skills</span><h2>Technical Expertise</h2></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3><span class="icon-circle">🐍</span> Languages</h3>
+      <div class="skill-tags">
+        <span class="stag">Python</span><span class="stag">SQL</span><span class="stag">MySQL</span><span class="stag">Basic C</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="icon-circle">☁️</span> Cloud & Infra</h3>
+      <div class="skill-tags">
+        <span class="stag">Microsoft Azure</span><span class="stag">Azure VM</span><span class="stag">VNet</span><span class="stag">Storage</span><span class="stag">Boot Diagnostics</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="icon-circle">🧠</span> ML & Data Science</h3>
+      <div class="skill-tags">
+        <span class="stag">Scikit-learn</span><span class="stag">Pandas</span><span class="stag">NumPy</span><span class="stag">KNN</span><span class="stag">Regression</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="icon-circle">📊</span> Visualization</h3>
+      <div class="skill-tags">
+        <span class="stag">Matplotlib</span><span class="stag">Seaborn</span><span class="stag">Heatmap</span><span class="stag">Histogram</span><span class="stag">Boxplot</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="icon-circle">🏭</span> Enterprise Systems</h3>
+      <div class="skill-tags">
+        <span class="stag">ERP</span><span class="stag">PLM</span><span class="stag">ICD</span><span class="stag">RAID</span><span class="stag">Mission Data</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="icon-circle">🔧</span> Tools & Platforms</h3>
+      <div class="skill-tags">
+        <span class="stag">Excel</span><span class="stag">Jupyter</span><span class="stag">VS Code</span><span class="stag">Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-header"><span class="sec-tag">Experience</span><h2>Work History</h2></div>
+
+  <div class="exp-item">
+    <div class="exp-top">
+      <div>
+        <div class="exp-role">Project Engineer</div>
+        <div class="exp-company">Business Solutions International (ADA) · Bengaluru, India</div>
+      </div>
+      <span class="exp-date">Jan 2023 – Dec 2023</span>
+    </div>
+    <ul class="exp-bullets">
+      <li>Processed and validated mission-critical aerospace datasets, maintaining 100% data integrity across Interface Control Documents (ICD) used in active defense programs.</li>
+      <li>Structured and updated mission file databases aligned with program milestones, enabling on-time delivery of project data to engineering and operations stakeholders.</li>
+      <li>Collaborated cross-functionally to ensure data traceability and version control across multi-phase aerospace projects.</li>
+    </ul>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-top">
+      <div>
+        <div class="exp-role">Data Science Intern</div>
+        <div class="exp-company">Vivarttana Technologies · Bengaluru, India</div>
+      </div>
+      <span class="exp-date">Aug 2021 – Oct 2021</span>
+    </div>
+    <ul class="exp-bullets">
+      <li>Engineered a full end-to-end ML pipeline — raw data ingestion → preprocessing → model training → deployment — delivering a functional predictive analytics solution.</li>
+      <li>Trained and benchmarked 3 algorithms (Linear Regression, Logistic Regression, KNN); selected best-fit model using cross-validation metrics.</li>
+      <li>Visualized model outputs across 5+ chart types in Python, enabling non-technical stakeholders to interpret results.</li>
+    </ul>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-top">
+      <div>
+        <div class="exp-role">Cloud Infrastructure Intern</div>
+        <div class="exp-company">InMovidu — IIT Bombay Incubated · Mumbai, India</div>
+      </div>
+      <span class="exp-date">Jun 2020 – Aug 2020</span>
+    </div>
+    <ul class="exp-bullets">
+      <li>Architected a Microsoft Azure virtual lab: provisioned 32 VMs (16 Windows Server 2019 + 16 Ubuntu 18.04) enabling concurrent access for 200+ students.</li>
+      <li>Configured department-level IP addressing and enforced subnet-level network segmentation using Azure Virtual Networks.</li>
+      <li>Provisioned shared Azure Storage Account and enabled boot diagnostics across all 32 VMs, reducing troubleshooting time by ~40%.</li>
+    </ul>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-top">
+      <div>
+        <div class="exp-role">IT Intern – ARDC Division</div>
+        <div class="exp-company">Hindustan Aeronautics Limited (HAL) · Bengaluru, India</div>
+      </div>
+      <span class="exp-date">Jun 2021 – Jul 2021</span>
+    </div>
+    <ul class="exp-bullets">
+      <li>Documented enterprise IT systems including ERP, PLM, and multi-node network infrastructure in one of India's premier aerospace defense organizations.</li>
+      <li>Analyzed RAID storage architectures and Iron Bird simulation systems, gaining hands-on exposure to fault-tolerant hardware in safety-critical environments.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-header"><span class="sec-tag">Projects</span><h2>Key Projects</h2></div>
+  <div class="proj-grid">
+    <div class="proj-card featured">
+      <span class="proj-badge">⭐ Published Research</span>
+      <h3>Smart Ignition Using Helmet Detection</h3>
+      <p>IoT + AI/ML system that uses computer vision to detect motorcycle helmet compliance in real time, blocking engine ignition if no helmet is detected. Integrated camera module, LCD/LED status display, and a KEYPAD override for fault-tolerant operation.</p>
+      <div class="proj-footer">
+        <span class="proj-tag">IoT</span><span class="proj-tag">AI/ML</span><span class="proj-tag">Computer Vision</span>
+        <span class="proj-pub">IRJCS 2022 · DOI ↗</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <span class="proj-badge">Cloud Infrastructure</span>
+      <h3>Azure Virtual Lab – 32 VM Deployment</h3>
+      <p>Designed and deployed a full Microsoft Azure cloud lab for an engineering college. Provisioned 32 VMs across Windows Server 2019 and Ubuntu 18.04, configured VNet subnets per department, and centralized monitoring via shared Storage Account.</p>
+      <div class="proj-footer">
+        <span class="proj-tag">Azure</span><span class="proj-tag">VNet</span><span class="proj-tag">Windows Server</span><span class="proj-tag">Ubuntu</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <span class="proj-badge">Machine Learning</span>
+      <h3>End-to-End ML Prediction Pipeline</h3>
+      <p>Built a complete ML pipeline from scratch — data ingestion, preprocessing (null/duplicate removal), train/test split, model training (Linear, Logistic, KNN), cross-validation benchmarking, and 5+ chart visualization outputs.</p>
+      <div class="proj-footer">
+        <span class="proj-tag">Python</span><span class="proj-tag">Scikit-learn</span><span class="proj-tag">Pandas</span><span class="proj-tag">Matplotlib</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <span class="proj-badge">Defense Data Ops</span>
+      <h3>Aerospace Mission Database Management</h3>
+      <p>Managed and structured mission-critical data systems for defense programs at BSI (ADA). Maintained Interface Control Documents and mission file databases across multi-phase aerospace projects with 100% data integrity standards.</p>
+      <div class="proj-footer">
+        <span class="proj-tag">ERP</span><span class="proj-tag">ICD</span><span class="proj-tag">Data Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-header"><span class="sec-tag">Education</span><h2>Academic Background</h2></div>
+
+  <div class="edu-item">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">M.S. Computer Science — Data Science</div>
+      <div class="edu-school">Nova Southeastern University · Fort Lauderdale, Florida, USA</div>
+      <div class="edu-meta">
+        <span>2024 – 2025</span>
+        <span>Private Research University</span>
+        <span class="edu-gpa">GPA: 3.77 / 4.0</span>
+      </div>
+      <div style="margin-top:10px"><div class="ats-label"><span>Academic Performance</span><span>3.77 / 4.0</span></div><div class="ats-bar-bg"><div class="ats-bar-fill" style="width:94%"></div></div></div>
+    </div>
+  </div>
+
+  <div class="edu-item">
+    <div class="edu-icon">🏛️</div>
+    <div>
+      <div class="edu-degree">B.E. Computer Science & Engineering</div>
+      <div class="edu-school">Vemana Institute of Technology (VTU) · Bengaluru, India</div>
+      <div class="edu-meta">
+        <span>2018 – 2022</span>
+        <span>Visvesvaraya Technological University</span>
+        <span class="edu-gpa">CGPA: 8.14 / 10</span>
+      </div>
+      <div style="margin-top:10px"><div class="ats-label"><span>Academic Performance</span><span>8.14 / 10</span></div><div class="ats-bar-bg"><div class="ats-bar-fill" style="width:81%"></div></div></div>
+    </div>
+  </div>
+
+  <!-- Standardized Scores -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:24px;font-weight:800;color:var(--navy)">108</div>
+      <div style="font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px">TOEFL Score</div>
+      <div style="font-size:11px;color:var(--teal);margin-top:2px">out of 120 · Mar 2022</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:24px;font-weight:800;color:var(--navy)">320</div>
+      <div style="font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px">GRE Score</div>
+      <div style="font-size:11px;color:var(--teal);margin-top:2px">out of 340 · Apr 2022</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:24px;font-weight:800;color:var(--navy)">93%</div>
+      <div style="font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px">Data Mining Quiz</div>
+      <div style="font-size:11px;color:var(--teal);margin-top:2px">Aug 2020</div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATION -->
+<section>
+  <div class="sec-header"><span class="sec-tag">Research</span><h2>Publication</h2></div>
+  <div class="pub-card">
+    <div class="pub-title">Smart Ignition Using Helmet Detection</div>
+    <div class="pub-journal">International Research Journal of Computer Science (IRJCS) · 2022</div>
+    <div class="pub-doi">DOI: 10.26562/irjcs.2022.v0908.34 · Paper ID: SPAUCS10114</div>
+    <div style="margin-top:12px;font-size:13px;color:var(--muted)">
+      Research on IoT + AI/ML integration for a real-world motorcycle safety ignition system. Hardware implementation with computer vision-based helmet detection and fault-tolerant controls.
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section>
+  <div class="sec-header"><span class="sec-tag">Languages</span><h2>Language Proficiency</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">🇬🇧</div>
+      <div style="font-size:14px;font-weight:700;color:var(--navy)">English</div>
+      <div style="font-size:11px;color:var(--teal);font-weight:600;margin-top:4px">Professional</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">🇮🇳</div>
+      <div style="font-size:14px;font-weight:700;color:var(--navy)">Tamil</div>
+      <div style="font-size:11px;color:var(--teal);font-weight:600;margin-top:4px">Native</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">🇮🇳</div>
+      <div style="font-size:14px;font-weight:700;color:var(--navy)">Kannada</div>
+      <div style="font-size:11px;color:var(--teal);font-weight:600;margin-top:4px">Proficient</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">🇮🇳</div>
+      <div style="font-size:14px;font-weight:700;color:var(--navy)">Malayalam</div>
+      <div style="font-size:11px;color:var(--teal);font-weight:600;margin-top:4px">Working</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-header"><span class="sec-tag">Contact</span><h2>Get in Touch</h2></div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-icon">📧</div>
+      <h3>Email</h3>
+      <p>veludeepak09@gmail.com</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">🔗</div>
+      <h3>LinkedIn</h3>
+      <p>linkedin.com/in/deepak-v-8488a4200</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <h3>Location</h3>
+      <p>Bengaluru, India · Open to Remote / Relocation</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Deepak V · Data Science & Cloud Engineering · Built with purpose, designed to be found.
+</footer>
+
+</div>
